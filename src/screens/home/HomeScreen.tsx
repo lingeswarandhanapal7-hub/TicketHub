@@ -9,13 +9,16 @@ import {
   Image,
 } from 'react-native';
 import { useSelector } from 'react-redux';
-import { colors, spacing, borderRadius, shadows } from '../../theme/colors';
+import { spacing, borderRadius, shadows } from '../../theme/colors';
+import { useTheme } from '../../hooks/useTheme';
 import { Card } from '../../components';
 import { RootState } from '../../redux/store';
 import { CATEGORIES } from '../../utils/constants';
 import { formatDate } from '../../utils/helpers';
 
 export const HomeScreen = ({ navigation }: any) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const user = useSelector((state: RootState) => state.auth.user);
   const bookings = useSelector((state: RootState) => state.booking.bookings);
   
@@ -151,7 +154,7 @@ export const HomeScreen = ({ navigation }: any) => {
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,
