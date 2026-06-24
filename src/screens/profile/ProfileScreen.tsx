@@ -11,8 +11,6 @@ import { ScrollView,
   Modal } from 'react-native';
 import { spacing, borderRadius, shadows } from '../../theme/colors';
 import { useTheme } from '../../hooks/useTheme';
-import { useTheme } from '../../hooks/useTheme';
-import { useTheme } from '../../hooks/useTheme';
 import { Card, Button, Badge } from '../../components';
 import { mockUser, mockPaymentMethods, mockTravelers, PaymentMethod, Traveler } from '../../data/mockUsers';
 import { useDispatch, useSelector } from 'react-redux';
@@ -48,7 +46,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [avatarUrl, setAvatarUrl] = useState('');
+  const [avatarUrl, setAvatarUrl] = useState<string | number>('');
   const [showAvatarModal, setShowAvatarModal] = useState(false);
   const dispatch = useDispatch();
   const user = useSelector((state: RootState) => state.auth.user);
@@ -193,7 +191,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
               <Text style={styles.modalSubtitle}>Or enter a custom image URL:</Text>
               <TextInput
                 style={styles.modalInput}
-                value={avatarUrl}
+                value={typeof avatarUrl === 'number' ? '' : avatarUrl}
                 onChangeText={setAvatarUrl}
                 placeholder="https://example.com/avatar.png"
                 placeholderTextColor={colors.textTertiary}

@@ -33,7 +33,11 @@ export const HomeScreen = ({ navigation }: any) => {
           </View>
           <TouchableOpacity onPress={() => navigation.navigate('Profile')}>
             <Image
-              source={{ uri: user?.avatar || 'https://via.placeholder.com/100?text=User' }}
+              source={
+                typeof user?.avatar === 'number'
+                  ? user.avatar
+                  : { uri: user?.avatar || 'https://via.placeholder.com/100?text=User' }
+              }
               style={styles.avatar}
             />
           </TouchableOpacity>
