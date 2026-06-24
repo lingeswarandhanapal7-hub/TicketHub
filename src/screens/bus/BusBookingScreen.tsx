@@ -7,7 +7,8 @@ import {
   Text,
   TouchableOpacity,
 } from 'react-native';
-import { colors, spacing, borderRadius } from '../../theme/colors';
+import { spacing, borderRadius } from '../../theme/colors';
+import { useTheme } from '../../hooks/useTheme';
 import { Card, Button } from '../../components';
 import { mockBusSeats } from '../../data/mockBuses';
 
@@ -20,6 +21,8 @@ export const BusSeatsScreen: React.FC<BusSeatsScreenProps> = ({
   navigation,
   route,
 }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const [selectedSeats, setSelectedSeats] = useState<string[]>([]);
   const busId = route?.params?.busId || '1';
 
@@ -207,7 +210,7 @@ export const BusSeatsScreen: React.FC<BusSeatsScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,

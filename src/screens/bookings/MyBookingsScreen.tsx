@@ -8,7 +8,8 @@ import {
   FlatList,
   TouchableOpacity,
 } from 'react-native';
-import { colors, spacing, borderRadius, shadows } from '../../theme/colors';
+import { spacing, borderRadius, shadows } from '../../theme/colors';
+import { useTheme } from '../../hooks/useTheme';
 import { Badge, Card, Chip } from '../../components';
 import { mockTickets, Ticket } from '../../data/mockTickets';
 
@@ -17,6 +18,8 @@ interface MyTicketsScreenProps {
 }
 
 export const MyTicketsScreen: React.FC<MyTicketsScreenProps> = ({ navigation }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const [filter, setFilter] = useState<'all' | 'upcoming' | 'completed'>('all');
 
   const filteredTickets = mockTickets.filter((ticket: Ticket) => {
@@ -135,7 +138,7 @@ export const MyTicketsScreen: React.FC<MyTicketsScreenProps> = ({ navigation }) 
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,

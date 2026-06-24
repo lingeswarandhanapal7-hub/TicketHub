@@ -4,7 +4,7 @@ import { HomeScreen } from '../screens/home/HomeScreen';
 import { MyTicketsScreen } from '../screens/bookings/MyBookingsScreen';
 import { NotificationsScreen } from '../screens/NotificationsScreen';
 import { ProfileScreen } from '../screens/profile/ProfileScreen';
-import { colors } from '../theme/colors';
+import { useTheme } from '../hooks/useTheme';
 import { Text } from 'react-native';
 
 export type BottomTabParamList = {
@@ -17,6 +17,7 @@ export type BottomTabParamList = {
 const Tab = createBottomTabNavigator<BottomTabParamList>();
 
 export const BottomTabNavigator = () => {
+  const { colors } = useTheme();
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({

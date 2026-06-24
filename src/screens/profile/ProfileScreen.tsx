@@ -313,7 +313,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
                 <Text style={styles.settingLabel}>Language & Region</Text>
               </TouchableOpacity>
               <TouchableOpacity style={styles.settingItem}>
-                <Text style={styles.settingLabel}>About TripTix</Text>
+                <Text style={styles.settingLabel}>About TicketHub</Text>
               </TouchableOpacity>
             </>
           )}

@@ -9,7 +9,8 @@ import {
   Image,
   FlatList,
 } from 'react-native';
-import { colors, spacing, borderRadius, shadows } from '../../theme/colors';
+import { spacing, borderRadius, shadows } from '../../theme/colors';
+import { useTheme } from '../../hooks/useTheme';
 import { Card, Button, Badge } from '../../components';
 import { mockMovies, mockShowTimes } from '../../data/mockMovies';
 
@@ -22,6 +23,8 @@ export const MovieDetailScreen: React.FC<MovieDetailScreenProps> = ({
   navigation,
   route,
 }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const movieId = route?.params?.movieId || '1';
   const movie = mockMovies.find((m) => m.id === movieId) || mockMovies[0];
 
@@ -132,7 +135,7 @@ export const MovieDetailScreen: React.FC<MovieDetailScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,

@@ -9,7 +9,8 @@ import {
   Animated,
   Alert,
 } from 'react-native';
-import { colors, spacing, borderRadius } from '../../theme/colors';
+import { spacing, borderRadius } from '../../theme/colors';
+import { useTheme } from '../../hooks/useTheme';
 import { Card, Button } from '../../components';
 
 interface ConfirmationScreenProps {
@@ -21,6 +22,8 @@ export const ConfirmationScreen: React.FC<ConfirmationScreenProps> = ({
   navigation,
   route,
 }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const amount = route?.params?.amount || 4500;
   const transactionId = route?.params?.transactionId || 'TXN123456';
   const scaleAnim = useRef(new Animated.Value(0)).current;
@@ -156,7 +159,7 @@ export const ConfirmationScreen: React.FC<ConfirmationScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,

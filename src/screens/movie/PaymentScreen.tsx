@@ -8,7 +8,8 @@ import {
   TouchableOpacity,
   TextInput,
 } from 'react-native';
-import { colors, spacing, borderRadius } from '../../theme/colors';
+import { spacing, borderRadius } from '../../theme/colors';
+import { useTheme } from '../../hooks/useTheme';
 import { Card, Button, Chip } from '../../components';
 
 interface PaymentScreenProps {
@@ -20,6 +21,8 @@ export const PaymentScreen: React.FC<PaymentScreenProps> = ({
   navigation,
   route,
 }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const amount = route?.params?.amount || 4500;
   const [paymentMethod, setPaymentMethod] = useState<'card' | 'upi' | 'wallet'>(
     'card',
@@ -227,7 +230,7 @@ export const PaymentScreen: React.FC<PaymentScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,

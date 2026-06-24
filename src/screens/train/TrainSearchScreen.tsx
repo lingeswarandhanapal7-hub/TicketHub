@@ -9,7 +9,8 @@ import {
   Modal,
   FlatList,
 } from 'react-native';
-import { colors, spacing, borderRadius } from '../../theme/colors';
+import { spacing, borderRadius } from '../../theme/colors';
+import { useTheme } from '../../hooks/useTheme';
 import { Card, Button, Badge, Chip } from '../../components';
 import { mockTrains } from '../../data/mockTrains';
 
@@ -29,6 +30,8 @@ const SAMPLE_STATIONS = [
 export const TrainSearchScreen: React.FC<TrainSearchScreenProps> = ({
   navigation,
 }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const [fromStation, setFromStation] = useState('CSTM');
   const [toStation, setToStation] = useState('NDLS');
   const [date, setDate] = useState('2026-06-25');
@@ -177,7 +180,7 @@ export const TrainSearchScreen: React.FC<TrainSearchScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,

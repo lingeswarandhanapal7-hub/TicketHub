@@ -9,7 +9,8 @@ import {
   TextInput,
   FlatList,
 } from 'react-native';
-import { colors, spacing, borderRadius } from '../theme/colors';
+import { spacing, borderRadius } from '../theme/colors';
+import { useTheme } from '../hooks/useTheme';
 import { Card, Chip } from '../components';
 
 interface SearchScreenProps {
@@ -25,6 +26,8 @@ const RECENT_SEARCHES = [
 ];
 
 export const SearchScreen: React.FC<SearchScreenProps> = ({ navigation }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const [searchText, setSearchText] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
@@ -149,7 +152,7 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({ navigation }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,

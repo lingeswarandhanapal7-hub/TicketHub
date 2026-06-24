@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, View, Text, TouchableOpacity, ScrollView } from 'react-native';
-import { colors, spacing, borderRadius } from '../theme/colors';
+import { spacing, borderRadius } from '../theme/colors';
+import { useTheme } from '../hooks/useTheme';
 
 export interface SeatItem {
   id: string;
@@ -20,6 +21,8 @@ export const SeatMap: React.FC<SeatMapProps> = ({
   numColumns,
   onSeatPress,
 }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const renderSeat = (seat: SeatItem) => {
     let backgroundColor = colors.border;
     let textColor = colors.text;
@@ -84,7 +87,7 @@ export const SeatMap: React.FC<SeatMapProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   scrollContainer: {
     paddingVertical: spacing.md,
   },

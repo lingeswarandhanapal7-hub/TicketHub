@@ -58,7 +58,7 @@ export const mockNotifications: Notification[] = [
     id: '6',
     type: 'offer',
     title: 'Exclusive Deal for You',
-    message: 'Hotel booking available on major travel packages with TripTix Premium',
+    message: 'Hotel booking available on major travel packages with TicketHub Premium',
     timestamp: '2026-06-18 08:00',
     read: true,
     icon: '🏨',

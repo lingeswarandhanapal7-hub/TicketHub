@@ -9,7 +9,8 @@ import {
   Modal,
   Image,
 } from 'react-native';
-import { colors, spacing, borderRadius, shadows } from '../theme/colors';
+import { spacing, borderRadius, shadows } from '../theme/colors';
+import { useTheme } from '../hooks/useTheme';
 import { Card, Button, Badge } from '../components';
 import { mockTickets } from '../data/mockTickets';
 
@@ -22,6 +23,8 @@ export const BookingDetailScreen: React.FC<BookingDetailScreenProps> = ({
   navigation,
   route,
 }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const ticketId = route?.params?.ticketId || '1';
   const ticket = mockTickets.find((t) => t.id === ticketId) || mockTickets[0];
   const [showCancelModal, setShowCancelModal] = useState(false);
@@ -207,7 +210,7 @@ export const BookingDetailScreen: React.FC<BookingDetailScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,

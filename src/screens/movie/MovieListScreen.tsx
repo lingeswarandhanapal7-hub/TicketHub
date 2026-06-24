@@ -10,7 +10,8 @@ import {
   Image,
   Modal,
 } from 'react-native';
-import { colors, spacing, borderRadius, shadows } from '../../theme/colors';
+import { spacing, borderRadius, shadows } from '../../theme/colors';
+import { useTheme } from '../../hooks/useTheme';
 import { Card, Button, Chip } from '../../components';
 import { mockMovies } from '../../data/mockMovies';
 
@@ -23,6 +24,8 @@ const CITIES = ['Mumbai', 'Delhi', 'Bangalore', 'Hyderabad'];
 export const MoviesListScreen: React.FC<MoviesListScreenProps> = ({
   navigation,
 }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const [selectedCity, setSelectedCity] = useState('Mumbai');
   const [showCityModal, setShowCityModal] = useState(false);
   const [showFilterModal, setShowFilterModal] = useState(false);
@@ -150,7 +153,7 @@ export const MoviesListScreen: React.FC<MoviesListScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,

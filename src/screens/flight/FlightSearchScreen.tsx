@@ -9,7 +9,8 @@ import {
   Modal,
   FlatList,
 } from 'react-native';
-import { colors, spacing, borderRadius } from '../../theme/colors';
+import { spacing, borderRadius } from '../../theme/colors';
+import { useTheme } from '../../hooks/useTheme';
 import { Card, Button, Chip } from '../../components';
 
 interface FlightSearchScreenProps {
@@ -28,6 +29,8 @@ const SAMPLE_AIRPORTS = [
 export const FlightSearchScreen: React.FC<FlightSearchScreenProps> = ({
   navigation,
 }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const [fromAirport, setFromAirport] = useState('BOM');
   const [toAirport, setToAirport] = useState('DEL');
   const [departDate, setDepartDate] = useState('2026-06-25');
@@ -230,7 +233,7 @@ export const FlightSearchScreen: React.FC<FlightSearchScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,

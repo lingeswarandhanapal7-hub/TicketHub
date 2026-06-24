@@ -8,7 +8,8 @@ import {
   FlatList,
   TouchableOpacity,
 } from 'react-native';
-import { colors, spacing, borderRadius, shadows } from '../../theme/colors';
+import { spacing, borderRadius, shadows } from '../../theme/colors';
+import { useTheme } from '../../hooks/useTheme';
 import { Card, Button, Chip } from '../../components';
 import { mockEvents } from '../../data/mockEvents';
 
@@ -19,6 +20,8 @@ interface EventsListScreenProps {
 export const EventsListScreen: React.FC<EventsListScreenProps> = ({
   navigation,
 }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
   const filteredEvents = selectedCategory
@@ -107,7 +110,7 @@ export const EventsListScreen: React.FC<EventsListScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,

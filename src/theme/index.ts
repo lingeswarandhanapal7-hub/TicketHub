@@ -1,112 +1,77 @@
 // src/theme/index.ts
-import { Appearance } from 'react-native';
-import { store } from '../redux/store';
 
 // Each category has its own gradient pair + icon color
 export const CategoryColors = {
   movies: {
-    from: '#FF6B6B',   // warm coral
-    to: '#FF8E53',     // amber
+    from: '#FF6B6B',
+    to: '#FF8E53',
     icon: '#FF6B6B',
     label: 'Movies',
   },
   flights: {
-    from: '#4FACFE',   // sky blue
-    to: '#00F2FE',     // cyan
+    from: '#4FACFE',
+    to: '#00F2FE',
     icon: '#4FACFE',
     label: 'Flights',
   },
   trains: {
-    from: '#43E97B',   // fresh green
-    to: '#38F9D7',     // teal
+    from: '#43E97B',
+    to: '#38F9D7',
     icon: '#43E97B',
     label: 'Trains',
   },
   buses: {
-    from: '#FA709A',   // pink
-    to: '#FEE140',     // yellow
+    from: '#FA709A',
+    to: '#FEE140',
     icon: '#FA709A',
     label: 'Buses',
   },
   events: {
-    from: '#A18CD1',   // soft purple
-    to: '#FBC2EB',     // blush
+    from: '#A18CD1',
+    to: '#FBC2EB',
     icon: '#A18CD1',
     label: 'Events',
   },
 };
 
 export const lightColorsIndex = {
-  // Base
-  background: '#F7F4F0',      // warm off-white
+  background: '#F7F4F0',
   surface: '#FFFFFF',
   card: '#FFFFFF',
   border: '#EBEBEB',
   divider: '#F0EDE8',
-
-  // Text
-  textPrimary: '#1A1A2E',     // deep navy
+  textPrimary: '#1A1A2E',
   textSecondary: '#7B7B8F',
   textDisabled: '#C4C4CF',
   textOnGradient: '#FFFFFF',
-
-  // Accent
-  accent: '#FF6B6B',          // warm coral
+  accent: '#FF6B6B',
   accentLight: '#FF6B6B18',
-
-  // Semantic
   success: '#2DCB73',
   warning: '#FFC542',
   error: '#FF4D4F',
-
-  // Shadows
   shadowColor: '#1A1A2E',
 };
 
 export const darkColorsIndex = {
-  // Base
-  background: '#121214',      // very dark warm background
+  background: '#121214',
   surface: '#1A1A1E',
   card: '#1A1A1E',
   border: '#2C2C35',
   divider: '#22222A',
-
-  // Text
   textPrimary: '#F5F5FA',
   textSecondary: '#A0A0B0',
   textDisabled: '#4A4A5A',
   textOnGradient: '#FFFFFF',
-
-  // Accent
-  accent: '#FF8585',          // slightly lighter warm coral for readability
+  accent: '#FF8585',
   accentLight: '#FF858518',
-
-  // Semantic
   success: '#3EE087',
   warning: '#FFD066',
   error: '#FF6668',
-
-  // Shadows
   shadowColor: '#000000',
 };
 
-// Colors proxy for dynamic access
-export const Colors = new Proxy({}, {
-  get(target, prop: string) {
-    let mode = 'system';
-    try {
-      mode = store.getState().theme.mode;
-    } catch (e) {
-      // Store not initialized yet
-    }
-    
-    const systemScheme = Appearance.getColorScheme();
-    const isDark = mode === 'system' ? systemScheme === 'dark' : mode === 'dark';
-    
-    const activeColors = isDark ? darkColorsIndex : lightColorsIndex;
-    return activeColors[prop as keyof typeof lightColorsIndex];
-  }
-}) as typeof lightColorsIndex;
+// Default export — light colors as fallback
+export const Colors = lightColorsIndex;
 
 export const Spacing = {
   xs: 4,

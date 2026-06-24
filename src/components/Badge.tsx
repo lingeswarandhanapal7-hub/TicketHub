@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { colors, spacing, borderRadius } from '../theme/colors';
+import { spacing, borderRadius } from '../theme/colors';
+import { useTheme } from '../hooks/useTheme';
 
 interface BadgeProps {
   label: string;
@@ -13,6 +14,8 @@ export const Badge: React.FC<BadgeProps> = ({
   variant = 'primary',
   size = 'md',
 }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const getBackgroundColor = () => {
     switch (variant) {
       case 'secondary':
@@ -48,7 +51,7 @@ export const Badge: React.FC<BadgeProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   badge: {
     borderRadius: borderRadius.sm,
     alignSelf: 'flex-start',

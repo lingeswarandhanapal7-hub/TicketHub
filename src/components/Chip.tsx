@@ -1,6 +1,7 @@
 import React from 'react';
 import { TouchableOpacity, Text, StyleSheet, ViewStyle } from 'react-native';
-import { colors, spacing, borderRadius } from '../theme/colors';
+import { spacing, borderRadius } from '../theme/colors';
+import { useTheme } from '../hooks/useTheme';
 
 interface ChipProps {
   label: string;
@@ -15,6 +16,8 @@ export const Chip: React.FC<ChipProps> = ({
   onPress,
   style,
 }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   return (
     <TouchableOpacity
       onPress={onPress}
@@ -42,7 +45,7 @@ export const Chip: React.FC<ChipProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   chip: {
     borderRadius: borderRadius.lg,
     paddingHorizontal: spacing.md,

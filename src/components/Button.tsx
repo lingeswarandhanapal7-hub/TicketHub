@@ -10,7 +10,6 @@ import {
 } from 'react-native';
 import { spacing, borderRadius } from '../theme/colors';
 import { useTheme } from '../hooks/useTheme';
-import { useTheme } from '../hooks/useTheme';
 
 interface ButtonProps {
   title: string;

@@ -10,7 +10,8 @@ import {
   FlatList,
   TextInput,
 } from 'react-native';
-import { colors, spacing, borderRadius } from '../../theme/colors';
+import { spacing, borderRadius } from '../../theme/colors';
+import { useTheme } from '../../hooks/useTheme';
 import { Card, Button, Chip } from '../../components';
 
 interface BusSearchScreenProps {
@@ -29,6 +30,8 @@ const SAMPLE_CITIES = [
 export const BusSearchScreen: React.FC<BusSearchScreenProps> = ({
   navigation,
 }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const [fromCity, setFromCity] = useState('Mumbai');
   const [toCity, setToCity] = useState('Delhi');
   const [date, setDate] = useState('2026-06-25');
@@ -210,7 +213,7 @@ export const BusSearchScreen: React.FC<BusSearchScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,

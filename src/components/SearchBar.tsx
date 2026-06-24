@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, View, TextInput, TouchableOpacity, Text } from 'react-native';
-import { colors, spacing, borderRadius } from '../theme/colors';
+import { spacing, borderRadius } from '../theme/colors';
+import { useTheme } from '../hooks/useTheme';
 
 interface SearchBarProps {
   value: string;
@@ -17,6 +18,8 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   onClear,
   onSubmitEditing,
 }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   return (
     <View style={styles.container}>
       <Text style={styles.searchIcon}>🔍</Text>
@@ -38,7 +41,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',

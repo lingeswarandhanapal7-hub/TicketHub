@@ -1,7 +1,4 @@
-import { Appearance } from 'react-native';
-import { store } from '../redux/store';
-
-// TripTix Design System Colors
+// TicketHub Design System Colors
 export const lightColors = {
   primary: '#6366F1',
   secondary: '#EC4899',
@@ -19,38 +16,23 @@ export const lightColors = {
 };
 
 export const darkColors = {
-  primary: '#818CF8', // slightly lighter indigo for dark mode readability
-  secondary: '#F472B6', // lighter pink
+  primary: '#818CF8',
+  secondary: '#F472B6',
   success: '#34D399',
   error: '#F87171',
   warning: '#FBBF24',
-  background: '#0F172A', // Slate 900 (deep background)
-  surface: '#1E293B', // Slate 800 (card surface)
-  surfaceVariant: '#334155', // Slate 700
-  text: '#F8FAFC', // Slate 50
-  textSecondary: '#94A3B8', // Slate 400
-  textTertiary: '#64748B', // Slate 500
-  border: '#334155', // Slate 700
-  disabled: '#475569', // Slate 600
+  background: '#0F172A',
+  surface: '#1E293B',
+  surfaceVariant: '#334155',
+  text: '#F8FAFC',
+  textSecondary: '#94A3B8',
+  textTertiary: '#64748B',
+  border: '#334155',
+  disabled: '#475569',
 };
 
-// Legacy proxy for compatibility and non-React context access
-export const colors = new Proxy({}, {
-  get(target, prop: string) {
-    let mode = 'system';
-    try {
-      mode = store.getState().theme.mode;
-    } catch (e) {
-      // Store might not be initialized yet
-    }
-    
-    const systemScheme = Appearance.getColorScheme();
-    const isDark = mode === 'system' ? systemScheme === 'dark' : mode === 'dark';
-    
-    const activeColors = isDark ? darkColors : lightColors;
-    return activeColors[prop as keyof typeof lightColors];
-  }
-}) as typeof lightColors;
+// Default export — light colors as fallback for any non-hook context
+export const colors = lightColors;
 
 export const spacing = {
   xs: 4,

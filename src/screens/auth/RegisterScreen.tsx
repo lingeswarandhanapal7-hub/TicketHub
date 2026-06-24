@@ -11,7 +11,8 @@ import {
   ScrollView,
 } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
-import { colors, spacing, borderRadius } from '../../theme/colors';
+import { spacing, borderRadius } from '../../theme/colors';
+import { useTheme } from '../../hooks/useTheme';
 import { Button, Card } from '../../components';
 import { loginStart, loginSuccess, loginFailure } from '../../redux/slices/authSlice';
 import { ticketApi } from '../../api/ticketApi';
@@ -19,6 +20,8 @@ import { validateEmail } from '../../utils/helpers';
 import { RootState } from '../../redux/store';
 
 export const RegisterScreen = ({ navigation }: any) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -159,7 +162,7 @@ export const RegisterScreen = ({ navigation }: any) => {
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,

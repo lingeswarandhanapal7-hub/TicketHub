@@ -8,7 +8,8 @@ import {
   FlatList,
   TouchableOpacity,
 } from 'react-native';
-import { colors, spacing, borderRadius } from '../theme/colors';
+import { spacing, borderRadius } from '../theme/colors';
+import { useTheme } from '../hooks/useTheme';
 import { Card, Badge } from '../components';
 import { mockNotifications, Notification } from '../data/mockNotifications';
 
@@ -19,6 +20,8 @@ interface NotificationsScreenProps {
 export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
   navigation,
 }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const [notifications, setNotifications] = useState(mockNotifications);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
@@ -150,7 +153,7 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,

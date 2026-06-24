@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, StyleProp, ViewStyle } from 'react-native';
-import { colors, spacing, borderRadius } from '../theme/colors';
+import { spacing, borderRadius } from '../theme/colors';
+import { useTheme } from '../hooks/useTheme';
 import { Card } from './Card';
 
 interface CategoryCardProps {
@@ -18,6 +19,8 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
   selected = false,
   style,
 }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   return (
     <TouchableOpacity onPress={onPress} activeOpacity={0.7} style={[styles.wrapper, style]}>
       <Card style={[styles.card, selected && styles.cardSelected]}>
@@ -28,7 +31,7 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   wrapper: {
     width: '48%',
     marginBottom: spacing.md,

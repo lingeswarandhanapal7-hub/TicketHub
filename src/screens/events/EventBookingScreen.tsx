@@ -8,7 +8,8 @@ import {
   TouchableOpacity,
   FlatList,
 } from 'react-native';
-import { colors, spacing, borderRadius } from '../../theme/colors';
+import { spacing, borderRadius } from '../../theme/colors';
+import { useTheme } from '../../hooks/useTheme';
 import { Card, Button, Badge } from '../../components';
 import { mockEvents } from '../../data/mockEvents';
 
@@ -21,6 +22,8 @@ export const EventDetailScreen: React.FC<EventDetailScreenProps> = ({
   navigation,
   route,
 }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const eventId = route?.params?.eventId || '1';
   const event = mockEvents.find((e) => e.id === eventId) || mockEvents[0];
   const [quantities, setQuantities] = useState<{ [key: string]: number }>({});
@@ -192,7 +195,7 @@ export const EventDetailScreen: React.FC<EventDetailScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,

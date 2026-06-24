@@ -8,7 +8,8 @@ import {
   FlatList,
   Modal,
 } from 'react-native';
-import { colors, spacing, borderRadius } from '../../theme/colors';
+import { spacing, borderRadius } from '../../theme/colors';
+import { useTheme } from '../../hooks/useTheme';
 import { Card, Button, Badge, Chip } from '../../components';
 import { mockFlights } from '../../data/mockFlights';
 
@@ -21,6 +22,8 @@ export const FlightResultsScreen: React.FC<FlightResultsScreenProps> = ({
   navigation,
   route,
 }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const [sortBy, setSortBy] = useState('price');
   const [showSortModal, setShowSortModal] = useState(false);
   const [showFilterModal, setShowFilterModal] = useState(false);
@@ -193,7 +196,7 @@ export const FlightResultsScreen: React.FC<FlightResultsScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,

@@ -7,7 +7,8 @@ import {
   Text,
   TouchableOpacity,
 } from 'react-native';
-import { colors, spacing, borderRadius } from '../../theme/colors';
+import { spacing, borderRadius } from '../../theme/colors';
+import { useTheme } from '../../hooks/useTheme';
 import { Card, Button, Badge } from '../../components';
 
 interface Seat {
@@ -32,6 +33,8 @@ export const MovieSeatsScreen: React.FC<MovieSeatsScreenProps> = ({
   navigation,
   route,
 }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const [seats, setSeats] = useState<Seat[]>(() => {
     const allSeats: Seat[] = [];
     ROWS.forEach((row, rowIndex) => {
@@ -210,7 +213,7 @@ export const MovieSeatsScreen: React.FC<MovieSeatsScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,

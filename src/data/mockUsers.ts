@@ -50,7 +50,7 @@ export const mockPaymentMethods: PaymentMethod[] = [
   {
     id: '3',
     type: 'wallet',
-    name: 'TripTix Wallet',
+    name: 'TicketHub Wallet',
     isDefault: false,
   },
 ];

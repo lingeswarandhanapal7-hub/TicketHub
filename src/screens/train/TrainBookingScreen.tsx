@@ -7,7 +7,8 @@ import {
   Text,
   TouchableOpacity,
 } from 'react-native';
-import { colors, spacing, borderRadius } from '../../theme/colors';
+import { spacing, borderRadius } from '../../theme/colors';
+import { useTheme } from '../../hooks/useTheme';
 import { Card, Button, Badge, Chip } from '../../components';
 import { mockBerths } from '../../data/mockTrains';
 
@@ -20,6 +21,8 @@ export const TrainClassSelectionScreen: React.FC<TrainClassSelectionScreenProps>
   navigation,
   route,
 }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const [selectedBerths, setSelectedBerths] = useState<string[]>([]);
   const [autoAllocate, setAutoAllocate] = useState(false);
 
@@ -195,7 +198,7 @@ export const TrainClassSelectionScreen: React.FC<TrainClassSelectionScreenProps>
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,

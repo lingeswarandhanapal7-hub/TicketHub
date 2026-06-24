@@ -10,7 +10,8 @@ import {
   Platform,
 } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
-import { colors, spacing, borderRadius } from '../../theme/colors';
+import { spacing, borderRadius } from '../../theme/colors';
+import { useTheme } from '../../hooks/useTheme';
 import { Button, Card } from '../../components';
 import { loginStart, loginSuccess, loginFailure } from '../../redux/slices/authSlice';
 import { ticketApi } from '../../api/ticketApi';
@@ -18,6 +19,8 @@ import { validateEmail } from '../../utils/helpers';
 import { RootState } from '../../redux/store';
 
 export const LoginScreen = ({ navigation }: any) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [emailError, setEmailError] = useState('');
@@ -108,7 +111,7 @@ export const LoginScreen = ({ navigation }: any) => {
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,

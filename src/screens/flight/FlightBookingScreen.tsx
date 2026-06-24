@@ -8,7 +8,8 @@ import {
   TouchableOpacity,
   TextInput,
 } from 'react-native';
-import { colors, spacing, borderRadius } from '../../theme/colors';
+import { spacing, borderRadius } from '../../theme/colors';
+import { useTheme } from '../../hooks/useTheme';
 import { Card, Button } from '../../components';
 
 interface Passenger {
@@ -27,6 +28,8 @@ export const PassengerDetailsScreen: React.FC<PassengerDetailsScreenProps> = ({
   navigation,
   route,
 }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const [passengers, setPassengers] = useState<Passenger[]>([
     { id: '1', name: '', age: '', gender: 'M' },
   ]);
@@ -156,7 +159,7 @@ export const PassengerDetailsScreen: React.FC<PassengerDetailsScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,

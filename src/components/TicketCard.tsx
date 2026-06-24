@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, View, Text, StyleProp, ViewStyle } from 'react-native';
-import { colors, spacing, borderRadius, shadows } from '../theme/colors';
+import { spacing, borderRadius, shadows } from '../theme/colors';
+import { useTheme } from '../hooks/useTheme';
 import { Card } from './Card';
 import { formatDate } from '../utils/helpers';
 
@@ -29,6 +30,8 @@ export const TicketCard: React.FC<TicketCardProps> = ({
   qrCode,
   style,
 }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const getStatusColor = () => {
     switch (status) {
       case 'completed':
@@ -105,7 +108,7 @@ export const TicketCard: React.FC<TicketCardProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   card: {
     padding: spacing.md,
   },

@@ -8,7 +8,8 @@ import {
   FlatList,
   Modal,
 } from 'react-native';
-import { colors, spacing, borderRadius } from '../../theme/colors';
+import { spacing, borderRadius } from '../../theme/colors';
+import { useTheme } from '../../hooks/useTheme';
 import { Card, Button, Badge, Chip } from '../../components';
 import { mockTrains } from '../../data/mockTrains';
 
@@ -21,6 +22,8 @@ export const TrainResultsScreen: React.FC<TrainResultsScreenProps> = ({
   navigation,
   route,
 }) => {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   const [sortBy, setSortBy] = useState('price');
   const [showSortModal, setShowSortModal] = useState(false);
 
@@ -153,7 +156,7 @@ export const TrainResultsScreen: React.FC<TrainResultsScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = (colors: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,
