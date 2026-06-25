@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import {
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   View,
@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { spacing, borderRadius } from '../../theme/colors';
 import { useTheme } from '../../hooks/useTheme';
-import { Card, Button, Chip } from '../../components';
+import { Card, Button, Chip, Icon } from '../../components';
 
 interface PaymentScreenProps {
   navigation?: any;
@@ -23,7 +23,7 @@ export const PaymentScreen: React.FC<PaymentScreenProps> = ({
 }) => {
   const { colors } = useTheme();
   const styles = getStyles(colors);
-  const amount = route?.params?.amount || 4500;
+  const amount = route?.params?.amount || 0;
   const [paymentMethod, setPaymentMethod] = useState<'card' | 'upi' | 'wallet'>(
     'card',
   );
@@ -74,8 +74,9 @@ export const PaymentScreen: React.FC<PaymentScreenProps> = ({
     <SafeAreaView style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <TouchableOpacity onPress={() => navigation?.goBack()}>
-            <Text style={styles.backButton}>← Back</Text>
+          <TouchableOpacity onPress={() => navigation?.goBack()} style={styles.backButtonContainer}>
+            <Icon name="arrow-back" size={20} color={colors.primary} />
+            <Text style={styles.backButton}>Back</Text>
           </TouchableOpacity>
           <Text style={styles.screenTitle}>Payment</Text>
           <View style={{ width: 50 }} />
@@ -88,17 +89,17 @@ export const PaymentScreen: React.FC<PaymentScreenProps> = ({
 
         <View style={styles.methodSelector}>
           <Chip
-            label="💳 Card"
+            label="Card"
             selected={paymentMethod === 'card'}
             onPress={() => setPaymentMethod('card')}
           />
           <Chip
-            label="📱 UPI"
+            label="UPI"
             selected={paymentMethod === 'upi'}
             onPress={() => setPaymentMethod('upi')}
           />
           <Chip
-            label="👛 Wallet"
+            label="Wallet"
             selected={paymentMethod === 'wallet'}
             onPress={() => setPaymentMethod('wallet')}
           />
@@ -167,9 +168,12 @@ export const PaymentScreen: React.FC<PaymentScreenProps> = ({
             </View>
 
             <View style={styles.disclaimer}>
-              <Text style={styles.disclaimerText}>
-                🔒 Your card details are secure and encrypted
-              </Text>
+              <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                <Icon name="lock" size={14} color={colors.success} style={{marginRight: 6}} />
+                <Text style={styles.disclaimerText}>
+                  Your card details are secure and encrypted
+                </Text>
+              </View>
             </View>
           </Card>
         )}
@@ -214,7 +218,10 @@ export const PaymentScreen: React.FC<PaymentScreenProps> = ({
         </View>
 
         <Card style={styles.safetyCard}>
-          <Text style={styles.safetyTitle}>💳 Payment Security</Text>
+          <View style={{flexDirection: 'row', alignItems: 'center', marginBottom: spacing.md}}>
+            <Icon name="credit-card" size={18} color={colors.text} style={{marginRight: 8}} />
+            <Text style={styles.safetyTitle}>Payment Security</Text>
+          </View>
           <Text style={styles.safetyText}>
             • PCI DSS compliant
           </Text>
@@ -242,6 +249,11 @@ const getStyles = (colors: any) => StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.lg,
     backgroundColor: colors.background,
+  },
+  backButtonContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
   },
   backButton: {
     fontSize: 16,

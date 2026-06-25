@@ -5,6 +5,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useSelector } from 'react-redux';
 import { RootState } from '../redux/store';
 import { useTheme } from '../hooks/useTheme';
+import { lightColorsIndex, darkColorsIndex } from '../theme';
 
 import { AuthNavigator } from './AuthNavigator';
 import { BottomTabNavigator } from './BottomTabNavigator';
@@ -76,11 +77,11 @@ const CustomDefaultTheme = {
   ...NavDefaultTheme,
   colors: {
     ...NavDefaultTheme.colors,
-    primary: '#6366F1',
-    background: '#FFFFFF',
-    card: '#FFFFFF',
-    text: '#1F2937',
-    border: '#D1D5DB',
+    primary: lightColorsIndex.accent,
+    background: lightColorsIndex.background,
+    card: lightColorsIndex.card,
+    text: lightColorsIndex.textPrimary,
+    border: lightColorsIndex.border,
     notification: '#EC4899',
   },
 };
@@ -89,26 +90,26 @@ const CustomDarkTheme = {
   ...NavDarkTheme,
   colors: {
     ...NavDarkTheme.colors,
-    primary: '#818CF8',
-    background: '#0F172A',
-    card: '#1E293B',
-    text: '#F8FAFC',
-    border: '#334155',
-    notification: '#F472B6',
+    primary: darkColorsIndex.accent,
+    background: darkColorsIndex.background,
+    card: darkColorsIndex.card,
+    text: darkColorsIndex.textPrimary,
+    border: darkColorsIndex.border,
+    notification: '#EC4899',
   },
 };
 
 export const AppNavigator = () => {
   const isLoggedIn = useSelector((state: RootState) => state.auth.isLoggedIn);
-  const { isDark } = useTheme();
+  const { isDark, colors } = useTheme();
 
   return (
     <NavigationContainer theme={isDark ? CustomDarkTheme : CustomDefaultTheme}>
       <StatusBar 
         barStyle={isDark ? 'light-content' : 'dark-content'} 
-        backgroundColor={isDark ? '#0F172A' : '#FFFFFF'}
+        backgroundColor={colors.background}
       />
-      <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Navigator screenOptions={{ headerShown: false, animation: 'none' }}>
         {!isLoggedIn ? (
           <Stack.Screen name="AuthStack" component={AuthNavigator} />
         ) : (

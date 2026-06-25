@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
-import {
-  SafeAreaView,
-  ScrollView,
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScrollView,
   StyleSheet,
   View,
   Text,
   FlatList,
-  TouchableOpacity,
-} from 'react-native';
+  TouchableOpacity } from 'react-native';
 import { spacing, borderRadius, shadows } from '../../theme/colors';
 import { useTheme } from '../../hooks/useTheme';
 import { Badge, Card, Chip } from '../../components';
@@ -162,6 +160,7 @@ const getStyles = (colors: any) => StyleSheet.create({
   },
   listContainer: {
     padding: spacing.lg,
+    paddingBottom: 110,
     flexGrow: 1,
   },
   ticketHeader: {

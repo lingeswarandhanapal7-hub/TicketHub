@@ -1,17 +1,15 @@
 import React, { useState } from 'react';
-import {
-  SafeAreaView,
-  ScrollView,
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScrollView,
   StyleSheet,
   View,
   Text,
   TouchableOpacity,
   TextInput,
-  FlatList,
-} from 'react-native';
+  FlatList } from 'react-native';
 import { spacing, borderRadius } from '../theme/colors';
 import { useTheme } from '../hooks/useTheme';
-import { Card, Chip } from '../components';
+import { Card, Chip, Icon } from '../components';
 
 interface SearchScreenProps {
   navigation?: any;
@@ -115,7 +113,7 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({ navigation }) => {
                 style={styles.recentItem}
               >
                 <View style={styles.recentIcon}>
-                  <Text style={styles.iconText}>🔍</Text>
+                  <Icon name="search" size={16} color={colors.textSecondary} />
                 </View>
                 <Text style={styles.recentText}>{item}</Text>
               </TouchableOpacity>
@@ -129,21 +127,21 @@ export const SearchScreen: React.FC<SearchScreenProps> = ({ navigation }) => {
             style={styles.actionButton}
             onPress={() => navigation?.navigate('MoviesList')}
           >
-            <Text style={styles.actionEmoji}>🎬</Text>
+            <Icon name="movie" size={24} color={colors.primary} style={styles.actionEmoji as any} />
             <Text style={styles.actionLabel}>Browse Movies</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.actionButton}
             onPress={() => navigation?.navigate('BusSearch')}
           >
-            <Text style={styles.actionEmoji}>🚌</Text>
+            <Icon name="bus" size={24} color={colors.primary} style={styles.actionEmoji as any} />
             <Text style={styles.actionLabel}>Search Buses</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.actionButton}
             onPress={() => navigation?.navigate('FlightSearch')}
           >
-            <Text style={styles.actionEmoji}>✈️</Text>
+            <Icon name="flight" size={24} color={colors.primary} style={styles.actionEmoji as any} />
             <Text style={styles.actionLabel}>Search Flights</Text>
           </TouchableOpacity>
         </View>

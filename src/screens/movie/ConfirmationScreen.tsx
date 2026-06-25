@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import {
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   View,
@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { spacing, borderRadius } from '../../theme/colors';
 import { useTheme } from '../../hooks/useTheme';
-import { Card, Button } from '../../components';
+import { Card, Button, Icon } from '../../components';
 
 interface ConfirmationScreenProps {
   navigation?: any;
@@ -67,7 +67,7 @@ export const ConfirmationScreen: React.FC<ConfirmationScreenProps> = ({
               },
             ]}
           >
-            <Text style={styles.checkmarkIcon}>✓</Text>
+            <Icon name="checkmark" size={48} color={colors.background} />
           </Animated.View>
         </View>
 
@@ -135,13 +135,13 @@ export const ConfirmationScreen: React.FC<ConfirmationScreenProps> = ({
 
         <View style={styles.actionButtons}>
           <Button
-            title="📱 Share Ticket"
+            title="Share Ticket"
             onPress={handleShare}
             variant="secondary"
             style={styles.secondaryButton}
           />
           <Button
-            title="👛 Add to Wallet"
+            title="Add to Wallet"
             onPress={handleAddToWallet}
             variant="secondary"
             style={styles.secondaryButton}

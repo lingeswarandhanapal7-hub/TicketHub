@@ -3,70 +3,70 @@
 // Each category has its own gradient pair + icon color
 export const CategoryColors = {
   movies: {
-    from: '#FF6B6B',
-    to: '#FF8E53',
-    icon: '#FF6B6B',
+    from: '#8A5016', // brass deep
+    to: '#D18E45',   // brass bright
+    icon: '#B8732B',
     label: 'Movies',
   },
   flights: {
-    from: '#4FACFE',
-    to: '#00F2FE',
-    icon: '#4FACFE',
+    from: '#1E3A8A', // sky deep
+    to: '#3E7FBD',   // sky blue
+    icon: '#3E7FBD',
     label: 'Flights',
   },
   trains: {
-    from: '#43E97B',
-    to: '#38F9D7',
-    icon: '#43E97B',
+    from: '#802613', // rust deep
+    to: '#B3452C',   // rust
+    icon: '#B3452C',
     label: 'Trains',
   },
   buses: {
-    from: '#FA709A',
-    to: '#FEE140',
-    icon: '#FA709A',
+    from: '#264E3A', // teal deep
+    to: '#3F7A5C',   // teal
+    icon: '#3F7A5C',
     label: 'Buses',
   },
   events: {
-    from: '#A18CD1',
-    to: '#FBC2EB',
-    icon: '#A18CD1',
+    from: '#4C1D95', // violet deep
+    to: '#7A5CC0',   // violet
+    icon: '#7A5CC0',
     label: 'Events',
   },
 };
 
 export const lightColorsIndex = {
-  background: '#F7F4F0',
-  surface: '#FFFFFF',
-  card: '#FFFFFF',
-  border: '#EBEBEB',
-  divider: '#F0EDE8',
-  textPrimary: '#1A1A2E',
-  textSecondary: '#7B7B8F',
-  textDisabled: '#C4C4CF',
-  textOnGradient: '#FFFFFF',
-  accent: '#FF6B6B',
-  accentLight: '#FF6B6B18',
-  success: '#2DCB73',
-  warning: '#FFC542',
-  error: '#FF4D4F',
-  shadowColor: '#1A1A2E',
+  background: '#F7F5F1', // warm paper
+  surface: '#FDFBF8', // card base
+  card: '#EFEBE3', // elevation layer 1
+  border: '#E4E0D8', // hairline border
+  divider: '#E4E0D8',
+  textPrimary: '#14213D', // deep navy primary text
+  textSecondary: '#6B7280',
+  textDisabled: '#8F95A0',
+  textOnGradient: '#14213D',
+  accent: '#B8732B', // brass amber
+  accentLight: 'rgba(184, 115, 43, 0.12)',
+  success: '#3F7A5C',
+  warning: '#B8732B',
+  error: '#B3452C',
+  shadowColor: '#14213D',
 };
 
 export const darkColorsIndex = {
-  background: '#121214',
-  surface: '#1A1A1E',
-  card: '#1A1A1E',
-  border: '#2C2C35',
-  divider: '#22222A',
-  textPrimary: '#F5F5FA',
-  textSecondary: '#A0A0B0',
-  textDisabled: '#4A4A5A',
-  textOnGradient: '#FFFFFF',
-  accent: '#FF8585',
-  accentLight: '#FF858518',
-  success: '#3EE087',
-  warning: '#FFD066',
-  error: '#FF6668',
+  background: '#0D1320', // deep ink navy
+  surface: '#161E32', // card base
+  card: '#1E2942', // elevation layer 1
+  border: '#2A3349',
+  divider: '#2A3349',
+  textPrimary: '#F1ECE3', // warm off-white primary text
+  textSecondary: '#9098AC',
+  textDisabled: '#646E85',
+  textOnGradient: '#0D1320',
+  accent: '#E0A85C', // bright brass amber
+  accentLight: 'rgba(224, 168, 92, 0.18)',
+  success: '#5FA37D',
+  warning: '#E0A85C',
+  error: '#D9694C',
   shadowColor: '#000000',
 };
 
@@ -120,24 +120,24 @@ export const LetterSpacing = {
 
 export const Shadow = {
   soft: {
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.08,
-    shadowRadius: 12,
-    elevation: 4,
+    shadowColor: '#14213D',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.05,
+    shadowRadius: 10,
+    elevation: 3,
   },
   medium: {
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.12,
-    shadowRadius: 20,
-    elevation: 8,
+    shadowColor: '#14213D',
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.06,
+    shadowRadius: 14,
+    elevation: 6,
   },
   colored: (hex: string) => ({
     shadowColor: hex,
     shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.3,
-    shadowRadius: 14,
+    shadowOpacity: 0.18,
+    shadowRadius: 12,
     elevation: 8,
   }),
 };

@@ -1,17 +1,15 @@
 import React from 'react';
-import {
-  SafeAreaView,
-  ScrollView,
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScrollView,
   StyleSheet,
   View,
   Text,
   TouchableOpacity,
   Image,
-  FlatList,
-} from 'react-native';
+  FlatList } from 'react-native';
 import { spacing, borderRadius, shadows } from '../../theme/colors';
 import { useTheme } from '../../hooks/useTheme';
-import { Card, Button, Badge } from '../../components';
+import { Card, Button, Badge, Icon } from '../../components';
 import { mockMovies, mockShowTimes } from '../../data/mockMovies';
 
 interface MovieDetailScreenProps {
@@ -67,7 +65,7 @@ export const MovieDetailScreen: React.FC<MovieDetailScreenProps> = ({
             style={styles.backButton}
             onPress={() => navigation?.goBack()}
           >
-            <Text style={styles.backButtonText}>←</Text>
+            <Text style={styles.backButtonText}><Icon name="arrow-back" size={22} color={colors.primary} /></Text>
           </TouchableOpacity>
           <Image
             source={{ uri: movie.posterUrl }}
@@ -79,7 +77,7 @@ export const MovieDetailScreen: React.FC<MovieDetailScreenProps> = ({
           <View style={styles.titleSection}>
             <Text style={styles.movieTitle}>{movie.title}</Text>
             <View style={styles.ratingBadge}>
-              <Text style={styles.ratingIcon}>⭐</Text>
+              <Icon name="star" size={14} color="#B8732B" style={styles.ratingIcon as any} />
               <Text style={styles.ratingText}>{movie.rating}</Text>
             </View>
           </View>

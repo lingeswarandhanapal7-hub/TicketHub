@@ -1,17 +1,15 @@
 import React, { useState } from 'react';
-import {
-  SafeAreaView,
-  ScrollView,
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScrollView,
   StyleSheet,
   View,
   Text,
   TouchableOpacity,
   Modal,
-  FlatList,
-} from 'react-native';
+  FlatList } from 'react-native';
 import { spacing, borderRadius } from '../../theme/colors';
 import { useTheme } from '../../hooks/useTheme';
-import { Card, Button, Chip } from '../../components';
+import { Card, Button, Chip, Icon } from '../../components';
 
 interface FlightSearchScreenProps {
   navigation?: any;
@@ -145,7 +143,7 @@ export const FlightSearchScreen: React.FC<FlightSearchScreenProps> = ({
             </TouchableOpacity>
 
             <View style={styles.swapButton}>
-              <Text style={styles.swapIcon}>⇅</Text>
+              <Text style={styles.swapIcon}><Icon name="arrow-swap" size={22} color={colors.primary} /></Text>
             </View>
 
             <TouchableOpacity

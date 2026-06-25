@@ -10,31 +10,64 @@ import { User, mockUser } from '../data/mockUsers';
 // Helper to simulate API delay
 const delay = (ms: number) => new Promise<void>((resolve) => setTimeout(() => resolve(), ms));
 
+// In-memory store of registered users (persists during app session)
+interface RegisteredUser {
+  user: User;
+  password: string;
+}
+
+const registeredUsers: Map<string, RegisteredUser> = new Map();
+
 export const ticketApi = {
   // Authentication
   login: async (email: string, password?: string): Promise<{ user: User; token: string }> => {
     await delay(1000);
-    // Return standard mock user or create user
+
+    // Only allow registered users to log in
+    const normalizedEmail = email.trim().toLowerCase();
+    const registeredEntry = registeredUsers.get(normalizedEmail);
+
+    if (!registeredEntry) {
+      throw new Error('No account found with this email. Please register first.');
+    }
+
+    if (registeredEntry.password !== password) {
+      throw new Error('Incorrect password. Please try again.');
+    }
+
     return {
-      user: {
-        ...mockUser,
-        email,
-      },
-      token: 'mock-jwt-token-xyz123',
+      user: registeredEntry.user,
+      token: 'mock-jwt-token-' + Math.random().toString(36).substring(7),
     };
   },
 
-  register: async (name: string, email: string, phone: string): Promise<{ user: User; token: string }> => {
+  register: async (name: string, email: string, phone: string, password?: string): Promise<{ user: User; token: string }> => {
     await delay(1000);
+
+    const normalizedEmail = email.trim().toLowerCase();
+
+    // Check if email is already registered
+    if (registeredUsers.has(normalizedEmail)) {
+      throw new Error('An account with this email already exists. Please sign in.');
+    }
+
+    const newUser: User = {
+      id: Math.random().toString(36).substring(7),
+      name,
+      email: normalizedEmail,
+      phone,
+      avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=6366F1&color=fff&size=200`,
+    };
+
+    // Store the registered user with their password
+    registeredUsers.set(normalizedEmail, {
+      user: newUser,
+      password: password || '',
+    });
+
     return {
-      user: {
-        id: Math.random().toString(36).substring(7),
-        name,
-        email,
-        phone,
-        avatar: 'https://via.placeholder.com/100?text=' + name.substring(0, 2).toUpperCase(),
-      },
-      token: 'mock-jwt-token-xyz123',
+      user: newUser,
+      token: 'mock-jwt-token-' + Math.random().toString(36).substring(7),
     };
   },
 

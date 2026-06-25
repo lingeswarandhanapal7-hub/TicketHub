@@ -1,16 +1,14 @@
 import React, { useState } from 'react';
-import {
-  SafeAreaView,
-  StyleSheet,
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { StyleSheet,
   View,
   Text,
   TouchableOpacity,
   FlatList,
-  Modal,
-} from 'react-native';
+  Modal } from 'react-native';
 import { spacing, borderRadius } from '../../theme/colors';
 import { useTheme } from '../../hooks/useTheme';
-import { Card, Button, Badge, Chip } from '../../components';
+import { Card, Button, Badge, Chip, Icon } from '../../components';
 import { mockFlights } from '../../data/mockFlights';
 
 interface FlightResultsScreenProps {
@@ -92,7 +90,7 @@ export const FlightResultsScreen: React.FC<FlightResultsScreenProps> = ({
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation?.goBack()}>
-          <Text style={styles.backButton}>← Back</Text>
+          <Text style={styles.backButton}>Back</Text>
         </TouchableOpacity>
         <Text style={styles.screenTitle}>Flight Results</Text>
         <View style={{ width: 50 }} />
@@ -103,14 +101,14 @@ export const FlightResultsScreen: React.FC<FlightResultsScreenProps> = ({
           style={styles.toolbarButton}
           onPress={() => setShowSortModal(true)}
         >
-          <Text style={styles.toolbarIcon}>⇅</Text>
+          <Text style={styles.toolbarIcon}><Icon name="arrow-swap" size={22} color={colors.primary} /></Text>
           <Text style={styles.toolbarLabel}>Sort</Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.toolbarButton}
           onPress={() => setShowFilterModal(true)}
         >
-          <Text style={styles.toolbarIcon}>⚙️</Text>
+          <Text style={styles.toolbarIcon}><Icon name="settings" size={22} color={colors.primary} /></Text>
           <Text style={styles.toolbarLabel}>Filter</Text>
         </TouchableOpacity>
       </View>
@@ -156,7 +154,7 @@ export const FlightResultsScreen: React.FC<FlightResultsScreenProps> = ({
                   {option.label}
                 </Text>
                 {sortBy === option.value && (
-                  <Text style={styles.checkmark}>✓</Text>
+                  <Text style={styles.checkmark}><Icon name="checkmark" size={22} color={colors.primary} /></Text>
                 )}
               </TouchableOpacity>
             ))}

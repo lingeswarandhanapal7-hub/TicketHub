@@ -1,11 +1,11 @@
 export const APP_NAME = 'TicketHub';
 
 export const CATEGORIES = [
-  { id: 'movie', label: 'Movies', icon: '🎬', route: 'MovieList' },
-  { id: 'bus', label: 'Buses', icon: '🚌', route: 'BusSearch' },
-  { id: 'flight', label: 'Flights', icon: '✈️', route: 'FlightSearch' },
-  { id: 'train', label: 'Trains', icon: '🚆', route: 'TrainSearch' },
-  { id: 'events', label: 'Events', icon: '🎸', route: 'EventsList' },
+  { id: 'movie', label: 'Movies', icon: 'movie', route: 'MovieList' },
+  { id: 'bus', label: 'Buses', icon: 'bus', route: 'BusSearch' },
+  { id: 'flight', label: 'Flights', icon: 'flight', route: 'FlightSearch' },
+  { id: 'train', label: 'Trains', icon: 'train', route: 'TrainSearch' },
+  { id: 'events', label: 'Events', icon: 'event', route: 'EventsList' },
 ];
 
 export const CITIES = ['Mumbai', 'Delhi', 'Bangalore', 'Hyderabad', 'Chennai', 'Pune'];

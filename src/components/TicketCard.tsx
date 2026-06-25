@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, View, Text, StyleProp, ViewStyle } from 'react-native';
-import { spacing, borderRadius, shadows } from '../theme/colors';
+import { spacing, borderRadius } from '../theme/colors';
 import { useTheme } from '../hooks/useTheme';
 import { Card } from './Card';
 import { formatDate } from '../utils/helpers';
@@ -46,9 +46,9 @@ export const TicketCard: React.FC<TicketCardProps> = ({
   };
 
   return (
-    <Card style={[styles.card, style]}>
+    <Card variant="paper" style={[styles.card, style]}>
       <View style={styles.header}>
-        <View style={[styles.badge, { backgroundColor: getStatusColor() + '15' }]}>
+        <View style={[styles.badge, { backgroundColor: getStatusColor() + '1A' }]}>
           <Text style={[styles.badgeText, { color: getStatusColor() }]}>
             {status.toUpperCase()}
           </Text>
@@ -129,13 +129,13 @@ const getStyles = (colors: any) => StyleSheet.create({
   },
   bookingId: {
     fontSize: 12,
-    color: colors.textTertiary,
+    color: '#5C5E62',
     fontWeight: '600',
   },
   title: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: colors.text,
+    color: colors.paper.text,
     marginBottom: spacing.md,
   },
   detailsGrid: {
@@ -149,18 +149,18 @@ const getStyles = (colors: any) => StyleSheet.create({
   },
   label: {
     fontSize: 10,
-    color: colors.textSecondary,
+    color: '#5C5E62',
     fontWeight: '600',
     marginBottom: 4,
   },
   value: {
     fontSize: 13,
     fontWeight: 'bold',
-    color: colors.text,
+    color: colors.paper.text,
   },
   divider: {
     height: 1,
-    backgroundColor: colors.border,
+    backgroundColor: colors.paper.shadowed,
     marginBottom: spacing.md,
     borderStyle: 'dashed',
   },
@@ -176,11 +176,11 @@ const getStyles = (colors: any) => StyleSheet.create({
   },
   barcodeLine: {
     height: '100%',
-    backgroundColor: colors.text,
+    backgroundColor: colors.paper.text,
   },
   barcodeText: {
     fontSize: 12,
-    color: colors.textSecondary,
+    color: '#5C5E62',
     letterSpacing: 2,
     fontWeight: '500',
   },

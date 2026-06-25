@@ -1,14 +1,12 @@
 import React, { useState } from 'react';
-import {
-  SafeAreaView,
-  ScrollView,
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScrollView,
   StyleSheet,
   View,
   Text,
   TouchableOpacity,
   Modal,
-  FlatList,
-} from 'react-native';
+  FlatList } from 'react-native';
 import { spacing, borderRadius } from '../../theme/colors';
 import { useTheme } from '../../hooks/useTheme';
 import { Card, Button, Badge, Chip } from '../../components';

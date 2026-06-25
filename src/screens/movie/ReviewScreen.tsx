@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
-import {
-  SafeAreaView,
-  ScrollView,
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScrollView,
   StyleSheet,
   View,
   Text,
   TouchableOpacity,
-  Alert,
-} from 'react-native';
+  Alert } from 'react-native';
 import { spacing, borderRadius } from '../../theme/colors';
 import { useTheme } from '../../hooks/useTheme';
 import { Card, Button } from '../../components';
@@ -27,11 +25,15 @@ export const ReviewScreen: React.FC<ReviewScreenProps> = ({
   const [promoApplied, setPromoApplied] = useState(false);
   const [discountAmount, setDiscountAmount] = useState(0);
 
-  // Mock booking summary data
+  // Get actual data from route params
+  const selectedSeats = route?.params?.seats || [];
+  const baseAmount = route?.params?.amount || 0;
+
+  // Dynamic booking summary based on actual selection
   const bookingSummary = {
-    basePrice: 4500,
-    taxes: 450,
-    fees: 100,
+    basePrice: baseAmount,
+    taxes: Math.round(baseAmount * 0.1),
+    fees: baseAmount > 0 ? 100 : 0,
   };
 
   const handleApplyPromo = () => {
@@ -52,7 +54,7 @@ export const ReviewScreen: React.FC<ReviewScreenProps> = ({
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           <TouchableOpacity onPress={() => navigation?.goBack()}>
-            <Text style={styles.backButton}>← Back</Text>
+            <Text style={styles.backButton}>Back</Text>
           </TouchableOpacity>
           <Text style={styles.screenTitle}>Review Booking</Text>
           <View style={{ width: 50 }} />
@@ -118,17 +120,28 @@ export const ReviewScreen: React.FC<ReviewScreenProps> = ({
             />
           </View>
           {promoApplied && (
-            <Text style={styles.successMessage}>✓ Promo code applied!</Text>
+            <Text style={styles.successMessage}>Promo code applied!</Text>
           )}
           <Text style={styles.promoHint}>Try SAVE30 for 30% discount</Text>
         </Card>
 
         <Card style={styles.breakdownCard}>
           <Text style={styles.cardTitle}>Breakdown</Text>
-          <View style={styles.breakdownItem}>
-            <Text style={styles.breakdownLabel}>1 Movie Ticket</Text>
-            <Text style={styles.breakdownValue}>₹{bookingSummary.basePrice}</Text>
-          </View>
+          {selectedSeats.length > 0 ? (
+            selectedSeats.map((seat: any, index: number) => (
+              <View key={seat.id || index} style={styles.breakdownItem}>
+                <Text style={styles.breakdownLabel}>
+                  Seat {seat.id} ({seat.type})
+                </Text>
+                <Text style={styles.breakdownValue}>₹{seat.price}</Text>
+              </View>
+            ))
+          ) : (
+            <View style={styles.breakdownItem}>
+              <Text style={styles.breakdownLabel}>Ticket</Text>
+              <Text style={styles.breakdownValue}>₹{bookingSummary.basePrice}</Text>
+            </View>
+          )}
           <View style={styles.divider} />
           <Text style={styles.note}>
             * All prices are in INR and include applicable taxes

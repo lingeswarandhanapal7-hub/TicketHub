@@ -1,14 +1,12 @@
 import React, { useState } from 'react';
-import {
-  SafeAreaView,
-  ScrollView,
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScrollView,
   StyleSheet,
   View,
   Text,
   TouchableOpacity,
   Modal,
-  Image,
-} from 'react-native';
+  Image } from 'react-native';
 import { spacing, borderRadius, shadows } from '../theme/colors';
 import { useTheme } from '../hooks/useTheme';
 import { Card, Button, Badge } from '../components';
@@ -41,7 +39,7 @@ export const BookingDetailScreen: React.FC<BookingDetailScreenProps> = ({
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           <TouchableOpacity onPress={() => navigation?.goBack()}>
-            <Text style={styles.backButton}>← Back</Text>
+            <Text style={styles.backButton}>Back</Text>
           </TouchableOpacity>
           <Text style={styles.screenTitle}>Booking Details</Text>
           <View style={{ width: 50 }} />
@@ -190,13 +188,13 @@ export const BookingDetailScreen: React.FC<BookingDetailScreenProps> = ({
           <Card style={styles.shareModal}>
             <Text style={styles.modalTitle}>Share Ticket</Text>
             <TouchableOpacity style={styles.shareOption}>
-              <Text style={styles.shareOptionText}>📱 SMS</Text>
+              <Text style={styles.shareOptionText}>SMS</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.shareOption}>
-              <Text style={styles.shareOptionText}>📧 Email</Text>
+              <Text style={styles.shareOptionText}>Email</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.shareOption}>
-              <Text style={styles.shareOptionText}>📲 WhatsApp</Text>
+              <Text style={styles.shareOptionText}>WhatsApp</Text>
             </TouchableOpacity>
             <Button
               title="Close"

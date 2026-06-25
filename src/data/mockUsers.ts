@@ -28,7 +28,7 @@ export const mockUser: User = {
   id: '1',
   name: 'Rahul Kumar',
   email: 'rahul@example.com',
-  avatar: 'https://via.placeholder.com/100?text=RK',
+  avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=200&auto=format&fit=crop',
   phone: '+91 98765 43210',
 };
 

@@ -11,7 +11,7 @@ import { ScrollView,
   Modal } from 'react-native';
 import { spacing, borderRadius, shadows } from '../../theme/colors';
 import { useTheme } from '../../hooks/useTheme';
-import { Card, Button, Badge } from '../../components';
+import { Card, Button, Badge, Icon } from '../../components';
 import { mockUser, mockPaymentMethods, mockTravelers, PaymentMethod, Traveler } from '../../data/mockUsers';
 import { useDispatch, useSelector } from 'react-redux';
 import { logout, updateProfile } from '../../redux/slices/authSlice';
@@ -80,7 +80,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView 
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: 115 }}
+      >
         <View style={styles.header}>
           <Text style={styles.screenTitle}>Profile</Text>
         </View>
@@ -98,7 +101,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
               />
               {isEditing && (
                 <View style={styles.cameraOverlay}>
-                  <Text style={styles.cameraIconText}>📷</Text>
+                  <Icon name="camera" size={16} color="#FFFFFF" />
                 </View>
               )}
             </TouchableOpacity>
@@ -167,7 +170,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
               <View style={styles.modalHeader}>
                 <Text style={styles.modalTitle}>Choose Profile Picture</Text>
                 <TouchableOpacity onPress={() => setShowAvatarModal(false)}>
-                  <Text style={styles.closeButtonText}>✕</Text>
+                  <Text style={styles.closeButtonText}></Text>
                 </TouchableOpacity>
               </View>
 
@@ -272,9 +275,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ navigation }) => {
             style={styles.settingsButton}
             onPress={() => setShowSettings(!showSettings)}
           >
-            <Text style={styles.settingsIcon}>⚙️</Text>
+            <Icon name="settings" size={20} color={colors.primary} style={styles.settingsIcon as any} />
             <Text style={styles.settingsLabel}>Settings</Text>
-            <Text style={styles.arrow}>{showSettings ? '▼' : '▶'}</Text>
+            <Text style={styles.arrow}>{showSettings ? '' : ''}</Text>
           </TouchableOpacity>
 
           {showSettings && (

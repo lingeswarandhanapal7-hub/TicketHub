@@ -1,16 +1,14 @@
 import React, { useState } from 'react';
-import {
-  SafeAreaView,
-  ScrollView,
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScrollView,
   StyleSheet,
   View,
   Text,
   FlatList,
-  TouchableOpacity,
-} from 'react-native';
+  TouchableOpacity } from 'react-native';
 import { spacing, borderRadius, shadows } from '../../theme/colors';
 import { useTheme } from '../../hooks/useTheme';
-import { Card, Button, Chip } from '../../components';
+import { Card, Button, Chip, Icon } from '../../components';
 import { mockEvents } from '../../data/mockEvents';
 
 interface EventsListScreenProps {
@@ -46,17 +44,19 @@ export const EventsListScreen: React.FC<EventsListScreenProps> = ({
     >
       <Card style={styles.eventCard}>
         <View style={styles.eventImage}>
-          <Text style={styles.eventEmoji}>
-            {item.category === 'Concerts'
-              ? '🎤'
-              : item.category === 'Sports'
-              ? '⚽'
-              : item.category === 'Comedy'
-              ? '🎭'
-              : item.category === 'Theatre'
-              ? '🎬'
-              : '📚'}
-          </Text>
+          <Icon
+            name={
+              item.category === 'Concerts'
+                ? 'microphone'
+                : item.category === 'Sports'
+                ? 'sports'
+                : item.category === 'Comedy' || item.category === 'Theatre'
+                ? 'theater'
+                : 'book'
+            }
+            size={32}
+            color={colors.primary}
+          />
         </View>
         <View style={styles.eventInfo}>
           <Text style={styles.eventTitle} numberOfLines={2}>

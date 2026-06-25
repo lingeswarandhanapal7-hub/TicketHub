@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
-import {
-  SafeAreaView,
-  ScrollView,
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScrollView,
   StyleSheet,
   View,
   Text,
   TouchableOpacity,
-  TextInput,
-} from 'react-native';
+  TextInput } from 'react-native';
 import { spacing, borderRadius } from '../../theme/colors';
 import { useTheme } from '../../hooks/useTheme';
 import { Card, Button } from '../../components';
@@ -125,7 +123,7 @@ export const PassengerDetailsScreen: React.FC<PassengerDetailsScreenProps> = ({
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           <TouchableOpacity onPress={() => navigation?.goBack()}>
-            <Text style={styles.backButton}>← Back</Text>
+            <Text style={styles.backButton}>Back</Text>
           </TouchableOpacity>
           <Text style={styles.screenTitle}>Passenger Details</Text>
           <View style={{ width: 50 }} />

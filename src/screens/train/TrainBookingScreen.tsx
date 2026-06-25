@@ -1,15 +1,13 @@
 import React, { useState } from 'react';
-import {
-  SafeAreaView,
-  ScrollView,
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScrollView,
   StyleSheet,
   View,
   Text,
-  TouchableOpacity,
-} from 'react-native';
+  TouchableOpacity } from 'react-native';
 import { spacing, borderRadius } from '../../theme/colors';
 import { useTheme } from '../../hooks/useTheme';
-import { Card, Button, Badge, Chip } from '../../components';
+import { Card, Button, Badge, Chip, Icon } from '../../components';
 import { mockBerths } from '../../data/mockTrains';
 
 interface TrainClassSelectionScreenProps {
@@ -103,7 +101,7 @@ export const TrainClassSelectionScreen: React.FC<TrainClassSelectionScreenProps>
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           <TouchableOpacity onPress={() => navigation?.goBack()}>
-            <Text style={styles.backButton}>← Back</Text>
+            <Text style={styles.backButton}>Back</Text>
           </TouchableOpacity>
           <Text style={styles.screenTitle}>Select Berth</Text>
           <View style={{ width: 50 }} />
@@ -122,7 +120,7 @@ export const TrainClassSelectionScreen: React.FC<TrainClassSelectionScreenProps>
               ]}
             >
               {autoAllocate && (
-                <Text style={styles.checkmark}>✓</Text>
+                <Text style={styles.checkmark}><Icon name="checkmark" size={22} color={colors.primary} /></Text>
               )}
             </View>
             <Text style={styles.autoAllocateLabel}>

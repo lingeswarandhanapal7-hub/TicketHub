@@ -30,7 +30,7 @@ export const mockEvents: Event[] = [
     venue: 'Amphitheatre, Delhi',
     description: 'The Weeknd returns with his greatest hits and new tracks.',
     performers: ['The Weeknd'],
-    image: 'https://via.placeholder.com/300x400?text=The+Weeknd',
+    image: 'https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=400&auto=format&fit=crop',
     ticketTiers: [
       {
         id: 'tier1',
@@ -67,7 +67,7 @@ export const mockEvents: Event[] = [
     venue: 'Arun Jaitley Stadium, Delhi',
     description: 'International ODI match - India vs Australia',
     performers: ['Team India', 'Team Australia'],
-    image: 'https://via.placeholder.com/300x400?text=Cricket',
+    image: 'https://images.unsplash.com/photo-1531415080290-bc9b859809fe?q=80&w=400&auto=format&fit=crop',
     ticketTiers: [
       {
         id: 'tier1',
@@ -96,7 +96,7 @@ export const mockEvents: Event[] = [
     venue: 'Funny Bones, Mumbai',
     description: 'Best of stand-up comedy with multiple performers',
     performers: ['Kapil Sharma', 'Vir Das', 'AIB'],
-    image: 'https://via.placeholder.com/300x400?text=Comedy',
+    image: 'https://images.unsplash.com/photo-1585699324551-f6c309eed262?q=80&w=400&auto=format&fit=crop',
     ticketTiers: [
       {
         id: 'tier1',
@@ -125,7 +125,7 @@ export const mockEvents: Event[] = [
     venue: 'National Theatre, New Delhi',
     description: 'Classic Shakespeare production',
     performers: ['National Theatre Ensemble'],
-    image: 'https://via.placeholder.com/300x400?text=Theatre',
+    image: 'https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?q=80&w=400&auto=format&fit=crop',
     ticketTiers: [
       {
         id: 'tier1',
@@ -154,7 +154,7 @@ export const mockEvents: Event[] = [
     venue: 'Creative Hub, Bangalore',
     description: 'Learn professional photography techniques',
     performers: ['Photography Expert'],
-    image: 'https://via.placeholder.com/300x400?text=Workshop',
+    image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=400&auto=format&fit=crop',
     ticketTiers: [
       {
         id: 'tier1',

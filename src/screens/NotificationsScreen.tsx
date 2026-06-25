@@ -1,16 +1,15 @@
 import React, { useState } from 'react';
-import {
-  SafeAreaView,
-  ScrollView,
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScrollView,
   StyleSheet,
   View,
   Text,
   FlatList,
-  TouchableOpacity,
-} from 'react-native';
+  TouchableOpacity } from 'react-native';
 import { spacing, borderRadius } from '../theme/colors';
 import { useTheme } from '../hooks/useTheme';
-import { Card, Badge } from '../components';
+import { Card, Badge, Icon } from '../components';
+import { IconName } from '../components/Icon';
 import { mockNotifications, Notification } from '../data/mockNotifications';
 
 interface NotificationsScreenProps {
@@ -37,18 +36,18 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
     setNotifications(notifications.filter((notif) => notif.id !== id));
   };
 
-  const getTypeIcon = (type: string) => {
+  const getTypeIcon = (type: string): IconName => {
     switch (type) {
       case 'booking':
-        return '🎫';
+        return 'ticket';
       case 'reminder':
-        return '⏰';
+        return 'clock';
       case 'offer':
-        return '🎉';
+        return 'star';
       case 'system':
-        return 'ℹ️';
+        return 'info';
       default:
-        return '📢';
+        return 'megaphone';
     }
   };
 
@@ -87,7 +86,7 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
       >
         <View style={styles.notificationContent}>
           <View style={styles.iconContainer}>
-            <Text style={styles.typeIcon}>{item.icon || getTypeIcon(item.type)}</Text>
+            <Icon name={getTypeIcon(item.type)} size={20} color={colors.primary} />
           </View>
 
           <View style={styles.contentContainer}>
@@ -144,7 +143,7 @@ export const NotificationsScreen: React.FC<NotificationsScreenProps> = ({
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
-            <Text style={styles.emptyIcon}>🔔</Text>
+            <Icon name="bell" size={48} color={colors.textSecondary} shadow />
             <Text style={styles.emptyText}>No notifications yet</Text>
           </View>
         }
@@ -175,6 +174,7 @@ const getStyles = (colors: any) => StyleSheet.create({
   },
   listContainer: {
     padding: spacing.lg,
+    paddingBottom: 110,
     flexGrow: 1,
   },
   notificationCard: {

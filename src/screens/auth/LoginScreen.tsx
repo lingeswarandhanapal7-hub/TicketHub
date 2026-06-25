@@ -1,14 +1,12 @@
 import React, { useState } from 'react';
-import {
-  SafeAreaView,
-  StyleSheet,
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { StyleSheet,
   View,
   Text,
   TextInput,
   TouchableOpacity,
   KeyboardAvoidingView,
-  Platform,
-} from 'react-native';
+  Platform } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { spacing, borderRadius } from '../../theme/colors';
 import { useTheme } from '../../hooks/useTheme';
@@ -52,7 +50,7 @@ export const LoginScreen = ({ navigation }: any) => {
       >
         <View style={styles.innerContainer}>
           <View style={styles.logoContainer}>
-            <Text style={styles.logoText}>🎫 TicketHub</Text>
+            <Text style={styles.logoText}>TicketHub</Text>
             <Text style={styles.subtitleText}>Your gateway to seamless bookings</Text>
           </View>
 

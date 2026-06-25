@@ -1,18 +1,16 @@
 import React, { useState } from 'react';
-import {
-  SafeAreaView,
-  ScrollView,
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScrollView,
   StyleSheet,
   View,
   Text,
   FlatList,
   TouchableOpacity,
   Image,
-  Modal,
-} from 'react-native';
+  Modal } from 'react-native';
 import { spacing, borderRadius, shadows } from '../../theme/colors';
 import { useTheme } from '../../hooks/useTheme';
-import { Card, Button, Chip } from '../../components';
+import { Card, Button, Chip, Icon } from '../../components';
 import { mockMovies } from '../../data/mockMovies';
 
 interface MoviesListScreenProps {
@@ -46,7 +44,7 @@ export const MoviesListScreen: React.FC<MoviesListScreenProps> = ({
             {item.title}
           </Text>
           <View style={styles.ratingContainer}>
-            <Text style={styles.ratingIcon}>⭐</Text>
+            <Icon name="star" size={14} color="#B8732B" style={styles.ratingIcon as any} />
             <Text style={styles.ratingText}>{item.rating}</Text>
           </View>
         </View>
@@ -65,14 +63,14 @@ export const MoviesListScreen: React.FC<MoviesListScreenProps> = ({
           style={styles.citySelector}
           onPress={() => setShowCityModal(true)}
         >
-          <Text style={styles.citySelectorLabel}>📍 {selectedCity}</Text>
-          <Text style={styles.citySelectorArrow}>▼</Text>
+          <Text style={styles.citySelectorLabel}>{selectedCity}</Text>
+          <Text style={styles.citySelectorArrow}></Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.filterButton}
           onPress={() => setShowFilterModal(true)}
         >
-          <Text style={styles.filterIcon}>⚙️</Text>
+          <Icon name="settings" size={20} color={colors.primary} style={styles.filterIcon as any} />
         </TouchableOpacity>
       </View>
 
@@ -113,7 +111,7 @@ export const MoviesListScreen: React.FC<MoviesListScreenProps> = ({
                   {city}
                 </Text>
                 {selectedCity === city && (
-                  <Text style={styles.checkmark}>✓</Text>
+                  <Text style={styles.checkmark}><Icon name="checkmark" size={22} color={colors.primary} /></Text>
                 )}
               </TouchableOpacity>
             ))}

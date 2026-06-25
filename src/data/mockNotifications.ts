@@ -16,7 +16,7 @@ export const mockNotifications: Notification[] = [
     message: 'Your movie ticket for Dune: Part Two has been confirmed. Booking ID: BK001',
     timestamp: '2026-06-22 10:30',
     read: false,
-    icon: '🎬',
+    icon: 'movie',
   },
   {
     id: '2',
@@ -25,7 +25,7 @@ export const mockNotifications: Notification[] = [
     message: 'Your movie Dune: Part Two starts in 2 hours at PVR Cinemas, Mumbai',
     timestamp: '2026-06-21 17:30',
     read: false,
-    icon: '⏰',
+    icon: 'bell',
   },
   {
     id: '3',
@@ -34,7 +34,7 @@ export const mockNotifications: Notification[] = [
     message: 'Get 30% discount on your next bus booking. Use code: SAVE30',
     timestamp: '2026-06-21 09:15',
     read: true,
-    icon: '🎉',
+    icon: 'star',
   },
   {
     id: '4',
@@ -43,7 +43,7 @@ export const mockNotifications: Notification[] = [
     message: 'Your flight AI-401 to New York has been confirmed. Booking ID: BK003',
     timestamp: '2026-06-20 14:00',
     read: true,
-    icon: '✈️',
+    icon: 'flight',
   },
   {
     id: '5',
@@ -52,7 +52,7 @@ export const mockNotifications: Notification[] = [
     message: 'Your train ticket for Rajdhani Express has been downloaded. Keep it safe.',
     timestamp: '2026-06-19 12:45',
     read: true,
-    icon: '🚆',
+    icon: 'train',
   },
   {
     id: '6',

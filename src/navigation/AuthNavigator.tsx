@@ -15,6 +15,7 @@ export const AuthNavigator = () => {
     <Stack.Navigator
       screenOptions={{
         headerShown: false,
+        animation: 'none', // Instantly switch screens without transitions
       }}
     >
       <Stack.Screen name="Login" component={LoginScreen} />

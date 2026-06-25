@@ -1,17 +1,15 @@
 import React from 'react';
-import {
-  SafeAreaView,
-  ScrollView,
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScrollView,
   StyleSheet,
   View,
   Text,
   TouchableOpacity,
-  Image,
-} from 'react-native';
+  Image } from 'react-native';
 import { useSelector } from 'react-redux';
 import { spacing, borderRadius, shadows } from '../../theme/colors';
 import { useTheme } from '../../hooks/useTheme';
-import { Card } from '../../components';
+import { Card, Icon } from '../../components';
 import { RootState } from '../../redux/store';
 import { CATEGORIES } from '../../utils/constants';
 import { formatDate } from '../../utils/helpers';
@@ -53,7 +51,14 @@ export const HomeScreen = ({ navigation }: any) => {
               <Text style={styles.promoTitle}>Super Booking Sale</Text>
               <Text style={styles.promoSubtitle}>Get up to 20% off on your first flight or train booking using promo code TICKETNEW</Text>
             </View>
-            <Text style={styles.promoEmoji}>✈️</Text>
+            <Icon 
+              name="flight" 
+              size={36} 
+              color={colors.background} 
+              shadow={true} 
+              shadowColor="#000000" 
+              style={styles.promoEmoji as any}
+            />
           </Card>
         </View>
 
@@ -69,7 +74,14 @@ export const HomeScreen = ({ navigation }: any) => {
                 activeOpacity={0.7}
               >
                 <Card style={styles.categoryCard}>
-                  <Text style={styles.categoryIcon}>{category.icon}</Text>
+                  <Icon
+                    name={category.icon as any}
+                    size={28}
+                    color={colors.primary}
+                    shadow={true}
+                    shadowColor={colors.primary}
+                    style={styles.categoryIcon as any}
+                  />
                   <Text style={styles.categoryLabel}>{category.label}</Text>
                 </Card>
               </TouchableOpacity>
@@ -126,7 +138,7 @@ export const HomeScreen = ({ navigation }: any) => {
             onPress={() => navigation.navigate('MovieList')}
           >
             <View style={styles.actionIconContainer}>
-              <Text style={styles.actionIcon}>🎬</Text>
+              <Icon name="movie" size={22} color={colors.primary} />
             </View>
             <View style={styles.actionDetails}>
               <Text style={styles.actionTitle}>Trending Movies</Text>
@@ -139,8 +151,8 @@ export const HomeScreen = ({ navigation }: any) => {
             style={styles.actionRow}
             onPress={() => navigation.navigate('EventsList')}
           >
-            <View style={[styles.actionIconContainer, { backgroundColor: '#FEE2E2' }]}>
-              <Text style={styles.actionIcon}>🎸</Text>
+            <View style={[styles.actionIconContainer, { backgroundColor: colors.surfaceVariant }]}>
+              <Icon name="event" size={22} color={colors.primary} />
             </View>
             <View style={styles.actionDetails}>
               <Text style={styles.actionTitle}>Upcoming Events</Text>

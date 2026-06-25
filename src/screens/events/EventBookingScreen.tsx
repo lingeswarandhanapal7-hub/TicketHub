@@ -1,16 +1,14 @@
 import React, { useState } from 'react';
-import {
-  SafeAreaView,
-  ScrollView,
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScrollView,
   StyleSheet,
   View,
   Text,
   TouchableOpacity,
-  FlatList,
-} from 'react-native';
+  FlatList } from 'react-native';
 import { spacing, borderRadius } from '../../theme/colors';
 import { useTheme } from '../../hooks/useTheme';
-import { Card, Button, Badge } from '../../components';
+import { Card, Button, Badge, Icon } from '../../components';
 import { mockEvents } from '../../data/mockEvents';
 
 interface EventDetailScreenProps {
@@ -91,7 +89,7 @@ export const EventDetailScreen: React.FC<EventDetailScreenProps> = ({
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           <TouchableOpacity onPress={() => navigation?.goBack()}>
-            <Text style={styles.backButton}>← Back</Text>
+            <Text style={styles.backButton}>Back</Text>
           </TouchableOpacity>
           <Text style={styles.screenTitle}>{event.title}</Text>
           <View style={{ width: 50 }} />
@@ -101,14 +99,14 @@ export const EventDetailScreen: React.FC<EventDetailScreenProps> = ({
           <View style={styles.eventImage}>
             <Text style={styles.eventEmoji}>
               {event.category === 'Concerts'
-                ? '🎤'
+                ? 'event'
                 : event.category === 'Sports'
-                ? '⚽'
+                ? 'star'
                 : event.category === 'Comedy'
-                ? '🎭'
+                ? 'movie'
                 : event.category === 'Theatre'
-                ? '🎬'
-                : '📚'}
+                ? 'movie'
+                : 'search'}
             </Text>
           </View>
         </Card>
@@ -117,15 +115,15 @@ export const EventDetailScreen: React.FC<EventDetailScreenProps> = ({
           <Text style={styles.eventCategory}>{event.category}</Text>
           <View style={styles.detailsGrid}>
             <View style={styles.detailItem}>
-              <Text style={styles.detailLabel}>📅 Date</Text>
+              <Text style={styles.detailLabel}>Date</Text>
               <Text style={styles.detailValue}>{event.date}</Text>
             </View>
             <View style={styles.detailItem}>
-              <Text style={styles.detailLabel}>🕐 Time</Text>
+              <Text style={styles.detailLabel}>Time</Text>
               <Text style={styles.detailValue}>{event.time}</Text>
             </View>
             <View style={styles.detailItem}>
-              <Text style={styles.detailLabel}>📍 Venue</Text>
+              <Text style={styles.detailLabel}>Venue</Text>
               <Text style={styles.detailValue}>{event.venue}</Text>
             </View>
           </View>
@@ -151,7 +149,8 @@ export const EventDetailScreen: React.FC<EventDetailScreenProps> = ({
           <Card style={styles.venueCard}>
             <Text style={styles.sectionTitle}>Venue Map</Text>
             <View style={styles.mapPlaceholder}>
-              <Text style={styles.mapPlaceholderText}>🗺️ Venue Location</Text>
+              <Icon name="location" size={24} color={colors.textSecondary} />
+              <Text style={styles.mapPlaceholderText}>Venue Location</Text>
             </View>
           </Card>
         </View>

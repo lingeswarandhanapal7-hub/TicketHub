@@ -1,15 +1,13 @@
 import React, { useState } from 'react';
-import {
-  SafeAreaView,
-  StyleSheet,
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { StyleSheet,
   View,
   Text,
   TextInput,
   TouchableOpacity,
   KeyboardAvoidingView,
   Platform,
-  ScrollView,
-} from 'react-native';
+  ScrollView } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { spacing, borderRadius } from '../../theme/colors';
 import { useTheme } from '../../hooks/useTheme';
@@ -57,7 +55,7 @@ export const RegisterScreen = ({ navigation }: any) => {
 
     try {
       dispatch(loginStart());
-      const response = await ticketApi.register(name, email, phone);
+      const response = await ticketApi.register(name, email, phone, password);
       dispatch(loginSuccess(response));
     } catch (err: any) {
       dispatch(loginFailure(err.message || 'Registration failed'));
@@ -72,7 +70,7 @@ export const RegisterScreen = ({ navigation }: any) => {
       >
         <ScrollView contentContainerStyle={styles.scrollContainer} showsVerticalScrollIndicator={false}>
           <View style={styles.logoContainer}>
-            <Text style={styles.logoText}>🎫 TicketHub</Text>
+            <Text style={styles.logoText}>TicketHub</Text>
             <Text style={styles.subtitleText}>Create your account to get started</Text>
           </View>
 

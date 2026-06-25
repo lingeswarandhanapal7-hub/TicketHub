@@ -1,17 +1,15 @@
 import React, { useState } from 'react';
-import {
-  SafeAreaView,
-  ScrollView,
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScrollView,
   StyleSheet,
   View,
   Text,
   TouchableOpacity,
   FlatList,
-  Modal,
-} from 'react-native';
+  Modal } from 'react-native';
 import { spacing, borderRadius } from '../../theme/colors';
 import { useTheme } from '../../hooks/useTheme';
-import { Card, Button, Badge, Chip } from '../../components';
+import { Card, Button, Badge, Chip, Icon } from '../../components';
 import { mockBuses } from '../../data/mockBuses';
 
 interface BusResultsScreenProps {
@@ -41,7 +39,7 @@ export const BusResultsScreen: React.FC<BusResultsScreenProps> = ({
           <View style={styles.busHeaderLeft}>
             <Text style={styles.operatorName}>{item.operatorName}</Text>
             <View style={styles.ratingContainer}>
-              <Text style={styles.ratingIcon}>⭐</Text>
+              <Text style={styles.ratingIcon}><Icon name="star" size={22} color={colors.primary} /></Text>
               <Text style={styles.ratingText}>{item.rating}</Text>
             </View>
           </View>
@@ -99,7 +97,7 @@ export const BusResultsScreen: React.FC<BusResultsScreenProps> = ({
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation?.goBack()}>
-          <Text style={styles.backButton}>← Back</Text>
+          <Text style={styles.backButton}>Back</Text>
         </TouchableOpacity>
         <Text style={styles.screenTitle}>Bus Results</Text>
         <View style={{ width: 50 }} />
@@ -110,14 +108,14 @@ export const BusResultsScreen: React.FC<BusResultsScreenProps> = ({
           style={styles.toolbarButton}
           onPress={() => setShowSortModal(true)}
         >
-          <Text style={styles.toolbarIcon}>⇅</Text>
+          <Text style={styles.toolbarIcon}><Icon name="arrow-swap" size={22} color={colors.primary} /></Text>
           <Text style={styles.toolbarLabel}>Sort</Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.toolbarButton}
           onPress={() => setShowFilterModal(true)}
         >
-          <Text style={styles.toolbarIcon}>⚙️</Text>
+          <Text style={styles.toolbarIcon}><Icon name="settings" size={22} color={colors.primary} /></Text>
           <Text style={styles.toolbarLabel}>Filter</Text>
         </TouchableOpacity>
         <View style={styles.resultCount}>
@@ -166,7 +164,7 @@ export const BusResultsScreen: React.FC<BusResultsScreenProps> = ({
                   {option.label}
                 </Text>
                 {sortBy === option.value && (
-                  <Text style={styles.checkmark}>✓</Text>
+                  <Text style={styles.checkmark}><Icon name="checkmark" size={22} color={colors.primary} /></Text>
                 )}
               </TouchableOpacity>
             ))}

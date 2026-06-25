@@ -9,6 +9,7 @@ export interface Bus {
   availableSeats: number;
   rating: number;
   amenities: string[];
+  image: string;
 }
 
 export const mockBuses: Bus[] = [
@@ -23,6 +24,7 @@ export const mockBuses: Bus[] = [
     availableSeats: 15,
     rating: 4.5,
     amenities: ['WiFi', 'USB Charging', 'Snacks'],
+    image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=400&auto=format&fit=crop',
   },
   {
     id: '2',
@@ -35,6 +37,7 @@ export const mockBuses: Bus[] = [
     availableSeats: 6,
     rating: 4.7,
     amenities: ['WiFi', 'USB Charging', 'Blanket', 'Pillow'],
+    image: 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?q=80&w=400&auto=format&fit=crop',
   },
   {
     id: '3',
@@ -47,6 +50,7 @@ export const mockBuses: Bus[] = [
     availableSeats: 3,
     rating: 4.8,
     amenities: ['WiFi', 'Power Outlet', 'Meals', 'Personal Monitor'],
+    image: 'https://images.unsplash.com/photo-1562620619-a1b9f712952d?q=80&w=400&auto=format&fit=crop',
   },
   {
     id: '4',
@@ -59,6 +63,7 @@ export const mockBuses: Bus[] = [
     availableSeats: 28,
     rating: 4.2,
     amenities: ['WiFi', 'Snacks'],
+    image: 'https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?q=80&w=400&auto=format&fit=crop',
   },
 ];
 

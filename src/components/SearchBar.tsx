@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, View, TextInput, TouchableOpacity, Text } from 'react-native';
 import { spacing, borderRadius } from '../theme/colors';
 import { useTheme } from '../hooks/useTheme';
+import { Icon } from './Icon';
 
 interface SearchBarProps {
   value: string;
@@ -22,7 +23,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   const styles = getStyles(colors);
   return (
     <View style={styles.container}>
-      <Text style={styles.searchIcon}>🔍</Text>
+      <Icon name="search" size={20} color={colors.textSecondary} style={styles.searchIcon as any} />
       <TextInput
         style={styles.input}
         placeholder={placeholder}
